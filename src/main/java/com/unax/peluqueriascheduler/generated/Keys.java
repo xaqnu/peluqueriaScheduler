@@ -4,20 +4,18 @@
 package com.unax.peluqueriascheduler.generated;
 
 
-import com.unax.peluqueriascheduler.generated.tables.Autenticacion;
 import com.unax.peluqueriascheduler.generated.tables.Citas;
+import com.unax.peluqueriascheduler.generated.tables.Credenciales;
 import com.unax.peluqueriascheduler.generated.tables.FlywaySchemaHistory;
 import com.unax.peluqueriascheduler.generated.tables.HorariosLaborales;
 import com.unax.peluqueriascheduler.generated.tables.PeluqueroConfiguracion;
-import com.unax.peluqueriascheduler.generated.tables.Roles;
 import com.unax.peluqueriascheduler.generated.tables.TiposServicio;
 import com.unax.peluqueriascheduler.generated.tables.Usuarios;
-import com.unax.peluqueriascheduler.generated.tables.records.AutenticacionRecord;
 import com.unax.peluqueriascheduler.generated.tables.records.CitasRecord;
+import com.unax.peluqueriascheduler.generated.tables.records.CredencialesRecord;
 import com.unax.peluqueriascheduler.generated.tables.records.FlywaySchemaHistoryRecord;
 import com.unax.peluqueriascheduler.generated.tables.records.HorariosLaboralesRecord;
 import com.unax.peluqueriascheduler.generated.tables.records.PeluqueroConfiguracionRecord;
-import com.unax.peluqueriascheduler.generated.tables.records.RolesRecord;
 import com.unax.peluqueriascheduler.generated.tables.records.TiposServicioRecord;
 import com.unax.peluqueriascheduler.generated.tables.records.UsuariosRecord;
 
@@ -39,13 +37,11 @@ public class Keys {
     // UNIQUE and PRIMARY KEY definitions
     // -------------------------------------------------------------------------
 
-    public static final UniqueKey<AutenticacionRecord> AUTENTICACION_PKEY = Internal.createUniqueKey(Autenticacion.AUTENTICACION, DSL.name("autenticacion_pkey"), new TableField[] { Autenticacion.AUTENTICACION.USER_ID }, true);
     public static final UniqueKey<CitasRecord> CITAS_PKEY = Internal.createUniqueKey(Citas.CITAS, DSL.name("citas_pkey"), new TableField[] { Citas.CITAS.ID }, true);
+    public static final UniqueKey<CredencialesRecord> CREDENCIALES_PKEY = Internal.createUniqueKey(Credenciales.CREDENCIALES, DSL.name("credenciales_pkey"), new TableField[] { Credenciales.CREDENCIALES.EMAIL }, true);
     public static final UniqueKey<FlywaySchemaHistoryRecord> FLYWAY_SCHEMA_HISTORY_PK = Internal.createUniqueKey(FlywaySchemaHistory.FLYWAY_SCHEMA_HISTORY, DSL.name("flyway_schema_history_pk"), new TableField[] { FlywaySchemaHistory.FLYWAY_SCHEMA_HISTORY.INSTALLED_RANK }, true);
     public static final UniqueKey<HorariosLaboralesRecord> HORARIOS_LABORALES_PKEY = Internal.createUniqueKey(HorariosLaborales.HORARIOS_LABORALES, DSL.name("horarios_laborales_pkey"), new TableField[] { HorariosLaborales.HORARIOS_LABORALES.PELUQUERO_ID, HorariosLaborales.HORARIOS_LABORALES.DIA_SEMANA }, true);
     public static final UniqueKey<PeluqueroConfiguracionRecord> PELUQUERO_CONFIGURACION_PKEY = Internal.createUniqueKey(PeluqueroConfiguracion.PELUQUERO_CONFIGURACION, DSL.name("peluquero_configuracion_pkey"), new TableField[] { PeluqueroConfiguracion.PELUQUERO_CONFIGURACION.PELUQUERO_ID }, true);
-    public static final UniqueKey<RolesRecord> ROLES_NOMBRE_KEY = Internal.createUniqueKey(Roles.ROLES, DSL.name("roles_nombre_key"), new TableField[] { Roles.ROLES.NOMBRE }, true);
-    public static final UniqueKey<RolesRecord> ROLES_PKEY = Internal.createUniqueKey(Roles.ROLES, DSL.name("roles_pkey"), new TableField[] { Roles.ROLES.ID }, true);
     public static final UniqueKey<TiposServicioRecord> TIPOS_SERVICIO_PKEY = Internal.createUniqueKey(TiposServicio.TIPOS_SERVICIO, DSL.name("tipos_servicio_pkey"), new TableField[] { TiposServicio.TIPOS_SERVICIO.ID }, true);
     public static final UniqueKey<UsuariosRecord> USUARIOS_EMAIL_KEY = Internal.createUniqueKey(Usuarios.USUARIOS, DSL.name("usuarios_email_key"), new TableField[] { Usuarios.USUARIOS.EMAIL }, true);
     public static final UniqueKey<UsuariosRecord> USUARIOS_PKEY = Internal.createUniqueKey(Usuarios.USUARIOS, DSL.name("usuarios_pkey"), new TableField[] { Usuarios.USUARIOS.ID }, true);
@@ -54,11 +50,10 @@ public class Keys {
     // FOREIGN KEY definitions
     // -------------------------------------------------------------------------
 
-    public static final ForeignKey<AutenticacionRecord, UsuariosRecord> AUTENTICACION__AUTENTICACION_USER_ID_FKEY = Internal.createForeignKey(Autenticacion.AUTENTICACION, DSL.name("autenticacion_user_id_fkey"), new TableField[] { Autenticacion.AUTENTICACION.USER_ID }, Keys.USUARIOS_PKEY, new TableField[] { Usuarios.USUARIOS.ID }, true);
     public static final ForeignKey<CitasRecord, UsuariosRecord> CITAS__CITAS_CLIENTE_ID_FKEY = Internal.createForeignKey(Citas.CITAS, DSL.name("citas_cliente_id_fkey"), new TableField[] { Citas.CITAS.CLIENTE_ID }, Keys.USUARIOS_PKEY, new TableField[] { Usuarios.USUARIOS.ID }, true);
     public static final ForeignKey<CitasRecord, UsuariosRecord> CITAS__CITAS_PELUQUERO_ID_FKEY = Internal.createForeignKey(Citas.CITAS, DSL.name("citas_peluquero_id_fkey"), new TableField[] { Citas.CITAS.PELUQUERO_ID }, Keys.USUARIOS_PKEY, new TableField[] { Usuarios.USUARIOS.ID }, true);
     public static final ForeignKey<CitasRecord, TiposServicioRecord> CITAS__CITAS_TIPO_SERVICIO_ID_FKEY = Internal.createForeignKey(Citas.CITAS, DSL.name("citas_tipo_servicio_id_fkey"), new TableField[] { Citas.CITAS.TIPO_SERVICIO_ID }, Keys.TIPOS_SERVICIO_PKEY, new TableField[] { TiposServicio.TIPOS_SERVICIO.ID }, true);
+    public static final ForeignKey<CredencialesRecord, UsuariosRecord> CREDENCIALES__CREDENCIALES_EMAIL_FKEY = Internal.createForeignKey(Credenciales.CREDENCIALES, DSL.name("credenciales_email_fkey"), new TableField[] { Credenciales.CREDENCIALES.EMAIL }, Keys.USUARIOS_EMAIL_KEY, new TableField[] { Usuarios.USUARIOS.EMAIL }, true);
     public static final ForeignKey<HorariosLaboralesRecord, UsuariosRecord> HORARIOS_LABORALES__HORARIOS_LABORALES_PELUQUERO_ID_FKEY = Internal.createForeignKey(HorariosLaborales.HORARIOS_LABORALES, DSL.name("horarios_laborales_peluquero_id_fkey"), new TableField[] { HorariosLaborales.HORARIOS_LABORALES.PELUQUERO_ID }, Keys.USUARIOS_PKEY, new TableField[] { Usuarios.USUARIOS.ID }, true);
     public static final ForeignKey<PeluqueroConfiguracionRecord, UsuariosRecord> PELUQUERO_CONFIGURACION__PELUQUERO_CONFIGURACION_PELUQUERO_ID_FKEY = Internal.createForeignKey(PeluqueroConfiguracion.PELUQUERO_CONFIGURACION, DSL.name("peluquero_configuracion_peluquero_id_fkey"), new TableField[] { PeluqueroConfiguracion.PELUQUERO_CONFIGURACION.PELUQUERO_ID }, Keys.USUARIOS_PKEY, new TableField[] { Usuarios.USUARIOS.ID }, true);
-    public static final ForeignKey<UsuariosRecord, RolesRecord> USUARIOS__USUARIOS_ROL_ID_FKEY = Internal.createForeignKey(Usuarios.USUARIOS, DSL.name("usuarios_rol_id_fkey"), new TableField[] { Usuarios.USUARIOS.ROL_ID }, Keys.ROLES_PKEY, new TableField[] { Roles.ROLES.ID }, true);
 }

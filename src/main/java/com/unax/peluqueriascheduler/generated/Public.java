@@ -4,12 +4,11 @@
 package com.unax.peluqueriascheduler.generated;
 
 
-import com.unax.peluqueriascheduler.generated.tables.Autenticacion;
 import com.unax.peluqueriascheduler.generated.tables.Citas;
+import com.unax.peluqueriascheduler.generated.tables.Credenciales;
 import com.unax.peluqueriascheduler.generated.tables.FlywaySchemaHistory;
 import com.unax.peluqueriascheduler.generated.tables.HorariosLaborales;
 import com.unax.peluqueriascheduler.generated.tables.PeluqueroConfiguracion;
-import com.unax.peluqueriascheduler.generated.tables.Roles;
 import com.unax.peluqueriascheduler.generated.tables.TiposServicio;
 import com.unax.peluqueriascheduler.generated.tables.Usuarios;
 import com.unax.peluqueriascheduler.generated.tables.VistaHuecos;
@@ -36,14 +35,14 @@ public class Public extends SchemaImpl {
     public static final Public PUBLIC = new Public();
 
     /**
-     * The table <code>public.autenticacion</code>.
-     */
-    public final Autenticacion AUTENTICACION = Autenticacion.AUTENTICACION;
-
-    /**
      * The table <code>public.citas</code>.
      */
     public final Citas CITAS = Citas.CITAS;
+
+    /**
+     * The table <code>public.credenciales</code>.
+     */
+    public final Credenciales CREDENCIALES = Credenciales.CREDENCIALES;
 
     /**
      * The table <code>public.flyway_schema_history</code>.
@@ -59,11 +58,6 @@ public class Public extends SchemaImpl {
      * The table <code>public.peluquero_configuracion</code>.
      */
     public final PeluqueroConfiguracion PELUQUERO_CONFIGURACION = PeluqueroConfiguracion.PELUQUERO_CONFIGURACION;
-
-    /**
-     * The table <code>public.roles</code>.
-     */
-    public final Roles ROLES = Roles.ROLES;
 
     /**
      * The table <code>public.tipos_servicio</code>.
@@ -96,12 +90,11 @@ public class Public extends SchemaImpl {
     @Override
     public final List<Table<?>> getTables() {
         return Arrays.asList(
-            Autenticacion.AUTENTICACION,
             Citas.CITAS,
+            Credenciales.CREDENCIALES,
             FlywaySchemaHistory.FLYWAY_SCHEMA_HISTORY,
             HorariosLaborales.HORARIOS_LABORALES,
             PeluqueroConfiguracion.PELUQUERO_CONFIGURACION,
-            Roles.ROLES,
             TiposServicio.TIPOS_SERVICIO,
             Usuarios.USUARIOS,
             VistaHuecos.VISTA_HUECOS

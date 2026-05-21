@@ -38,10 +38,9 @@ CREATE TABLE peluquero_configuracion (
     peluquero_id INT PRIMARY KEY REFERENCES usuarios(id),
     semanas_agenda_abierta INT NOT NULL DEFAULT 4 check (semanas_agenda_abierta > 0 AND semanas_agenda_abierta <= 10)
 );
-CREATE TABLE autenticacion(
-    user_id INT PRIMARY KEY REFERENCES usuarios(id),
-    pass_hash VARCHAR(256),
-    salting VARCHAR(256)
+CREATE TABLE credenciales(
+    email  VARCHAR(100) PRIMARY KEY REFERENCES usuarios(email),
+    pass_hash VARCHAR(256)
 );
 CREATE INDEX idx_usuarios_email ON usuarios(email);  -- login
 CREATE INDEX idx_citas_cliente ON citas(cliente_id); -- mis citas

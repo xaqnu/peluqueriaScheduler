@@ -4,6 +4,7 @@
 package com.unax.peluqueriascheduler.generated.tables.records;
 
 
+import com.unax.peluqueriascheduler.generated.enums.UserRole;
 import com.unax.peluqueriascheduler.generated.tables.Usuarios;
 
 import org.jooq.Record1;
@@ -75,17 +76,17 @@ public class UsuariosRecord extends UpdatableRecordImpl<UsuariosRecord> {
     }
 
     /**
-     * Setter for <code>public.usuarios.rol_id</code>.
+     * Setter for <code>public.usuarios.rol</code>.
      */
-    public void setRolId(Integer value) {
+    public void setRol(UserRole value) {
         set(4, value);
     }
 
     /**
-     * Getter for <code>public.usuarios.rol_id</code>.
+     * Getter for <code>public.usuarios.rol</code>.
      */
-    public Integer getRolId() {
-        return (Integer) get(4);
+    public UserRole getRol() {
+        return (UserRole) get(4);
     }
 
     // -------------------------------------------------------------------------
@@ -111,14 +112,14 @@ public class UsuariosRecord extends UpdatableRecordImpl<UsuariosRecord> {
     /**
      * Create a detached, initialised UsuariosRecord
      */
-    public UsuariosRecord(Integer id, String nombre, String email, String telefono, Integer rolId) {
+    public UsuariosRecord(Integer id, String nombre, String email, String telefono, UserRole rol) {
         super(Usuarios.USUARIOS);
 
         setId(id);
         setNombre(nombre);
         setEmail(email);
         setTelefono(telefono);
-        setRolId(rolId);
+        setRol(rol);
         resetChangedOnNotNull();
     }
 }

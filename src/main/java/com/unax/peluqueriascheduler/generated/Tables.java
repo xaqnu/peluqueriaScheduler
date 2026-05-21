@@ -4,12 +4,11 @@
 package com.unax.peluqueriascheduler.generated;
 
 
-import com.unax.peluqueriascheduler.generated.tables.Autenticacion;
 import com.unax.peluqueriascheduler.generated.tables.Citas;
+import com.unax.peluqueriascheduler.generated.tables.Credenciales;
 import com.unax.peluqueriascheduler.generated.tables.FlywaySchemaHistory;
 import com.unax.peluqueriascheduler.generated.tables.HorariosLaborales;
 import com.unax.peluqueriascheduler.generated.tables.PeluqueroConfiguracion;
-import com.unax.peluqueriascheduler.generated.tables.Roles;
 import com.unax.peluqueriascheduler.generated.tables.TiposServicio;
 import com.unax.peluqueriascheduler.generated.tables.Usuarios;
 import com.unax.peluqueriascheduler.generated.tables.VistaHuecos;
@@ -22,14 +21,14 @@ import com.unax.peluqueriascheduler.generated.tables.VistaHuecos;
 public class Tables {
 
     /**
-     * The table <code>public.autenticacion</code>.
-     */
-    public static final Autenticacion AUTENTICACION = Autenticacion.AUTENTICACION;
-
-    /**
      * The table <code>public.citas</code>.
      */
     public static final Citas CITAS = Citas.CITAS;
+
+    /**
+     * The table <code>public.credenciales</code>.
+     */
+    public static final Credenciales CREDENCIALES = Credenciales.CREDENCIALES;
 
     /**
      * The table <code>public.flyway_schema_history</code>.
@@ -45,11 +44,6 @@ public class Tables {
      * The table <code>public.peluquero_configuracion</code>.
      */
     public static final PeluqueroConfiguracion PELUQUERO_CONFIGURACION = PeluqueroConfiguracion.PELUQUERO_CONFIGURACION;
-
-    /**
-     * The table <code>public.roles</code>.
-     */
-    public static final Roles ROLES = Roles.ROLES;
 
     /**
      * The table <code>public.tipos_servicio</code>.

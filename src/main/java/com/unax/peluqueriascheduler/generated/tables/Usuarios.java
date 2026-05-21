@@ -7,11 +7,11 @@ package com.unax.peluqueriascheduler.generated.tables;
 import com.unax.peluqueriascheduler.generated.Indexes;
 import com.unax.peluqueriascheduler.generated.Keys;
 import com.unax.peluqueriascheduler.generated.Public;
-import com.unax.peluqueriascheduler.generated.tables.Autenticacion.AutenticacionPath;
+import com.unax.peluqueriascheduler.generated.enums.UserRole;
 import com.unax.peluqueriascheduler.generated.tables.Citas.CitasPath;
+import com.unax.peluqueriascheduler.generated.tables.Credenciales.CredencialesPath;
 import com.unax.peluqueriascheduler.generated.tables.HorariosLaborales.HorariosLaboralesPath;
 import com.unax.peluqueriascheduler.generated.tables.PeluqueroConfiguracion.PeluqueroConfiguracionPath;
-import com.unax.peluqueriascheduler.generated.tables.Roles.RolesPath;
 import com.unax.peluqueriascheduler.generated.tables.records.UsuariosRecord;
 
 import java.util.Arrays;
@@ -84,9 +84,9 @@ public class Usuarios extends TableImpl<UsuariosRecord> {
     public final TableField<UsuariosRecord, String> TELEFONO = createField(DSL.name("telefono"), SQLDataType.VARCHAR(20), this, "");
 
     /**
-     * The column <code>public.usuarios.rol_id</code>.
+     * The column <code>public.usuarios.rol</code>.
      */
-    public final TableField<UsuariosRecord, Integer> ROL_ID = createField(DSL.name("rol_id"), SQLDataType.INTEGER.nullable(false), this, "");
+    public final TableField<UsuariosRecord, UserRole> ROL = createField(DSL.name("rol"), SQLDataType.VARCHAR.nullable(false).asEnumDataType(UserRole.class), this, "");
 
     private Usuarios(Name alias, Table<UsuariosRecord> aliased) {
         this(alias, aliased, (Field<?>[]) null, null);
@@ -175,36 +175,6 @@ public class Usuarios extends TableImpl<UsuariosRecord> {
         return Arrays.asList(Keys.USUARIOS_EMAIL_KEY);
     }
 
-    @Override
-    public List<ForeignKey<UsuariosRecord, ?>> getReferences() {
-        return Arrays.asList(Keys.USUARIOS__USUARIOS_ROL_ID_FKEY);
-    }
-
-    private transient RolesPath _roles;
-
-    /**
-     * Get the implicit join path to the <code>public.roles</code> table.
-     */
-    public RolesPath roles() {
-        if (_roles == null)
-            _roles = new RolesPath(this, Keys.USUARIOS__USUARIOS_ROL_ID_FKEY, null);
-
-        return _roles;
-    }
-
-    private transient AutenticacionPath _autenticacion;
-
-    /**
-     * Get the implicit to-many join path to the
-     * <code>public.autenticacion</code> table
-     */
-    public AutenticacionPath autenticacion() {
-        if (_autenticacion == null)
-            _autenticacion = new AutenticacionPath(this, null, Keys.AUTENTICACION__AUTENTICACION_USER_ID_FKEY.getInverseKey());
-
-        return _autenticacion;
-    }
-
     private transient CitasPath _citasClienteIdFkey;
 
     /**
@@ -229,6 +199,19 @@ public class Usuarios extends TableImpl<UsuariosRecord> {
             _citasPeluqueroIdFkey = new CitasPath(this, null, Keys.CITAS__CITAS_PELUQUERO_ID_FKEY.getInverseKey());
 
         return _citasPeluqueroIdFkey;
+    }
+
+    private transient CredencialesPath _credenciales;
+
+    /**
+     * Get the implicit to-many join path to the
+     * <code>public.credenciales</code> table
+     */
+    public CredencialesPath credenciales() {
+        if (_credenciales == null)
+            _credenciales = new CredencialesPath(this, null, Keys.CREDENCIALES__CREDENCIALES_EMAIL_FKEY.getInverseKey());
+
+        return _credenciales;
     }
 
     private transient HorariosLaboralesPath _horariosLaborales;

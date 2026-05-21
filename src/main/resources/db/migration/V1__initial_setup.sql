@@ -1,14 +1,12 @@
-CREATE TABLE roles (
-    id SERIAL PRIMARY KEY,
-    nombre VARCHAR(50) UNIQUE NOT NULL
-);
+
+CREATE TYPE user_role AS ENUM ('ADMIN', 'CLIENTE', 'PELUQUERO');
 
 CREATE TABLE usuarios (
     id SERIAL PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
     email VARCHAR(100) UNIQUE NOT NULL,
     telefono VARCHAR(20),
-    rol_id INT NOT NULL REFERENCES roles(id)
+    rol user_role NOT NULL
 );
 
 CREATE TABLE tipos_servicio (
@@ -39,10 +37,9 @@ CREATE TABLE peluquero_configuracion (
     semanas_agenda_abierta INT NOT NULL DEFAULT 4 check (semanas_agenda_abierta > 0 AND semanas_agenda_abierta <= 10)
 );
 
-CREATE TABLE autenticacion(
-    user_id INT PRIMARY KEY REFERENCES usuarios(id),
-    pass_hash VARCHAR(256),
-    salting VARCHAR(256)
+CREATE TABLE credenciales(
+    email  VARCHAR(100) PRIMARY KEY REFERENCES usuarios(email),
+    pass_hash VARCHAR(256)
 );
 
 CREATE INDEX idx_usuarios_email ON usuarios(email);  -- login
