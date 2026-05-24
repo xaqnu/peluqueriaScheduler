@@ -3,7 +3,7 @@ package com.unax.peluqueriascheduler.repositories;
 import org.jooq.DSLContext;
 import org.springframework.stereotype.Repository;
 
-import com.unax.peluqueriascheduler.domain.Citas.exceptions.TipoServicioNotFoundException;
+import com.unax.peluqueriascheduler.service.exceptions.TipoServicioNotFoundException;
 
 import static com.unax.peluqueriascheduler.generated.Tables.TIPOS_SERVICIO;
 @Repository

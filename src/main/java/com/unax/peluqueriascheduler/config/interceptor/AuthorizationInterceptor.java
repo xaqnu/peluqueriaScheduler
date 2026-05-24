@@ -13,8 +13,8 @@ import org.springframework.web.util.WebUtils;
 import com.unax.peluqueriascheduler.Authenticacion.AutenticationService;
 import com.unax.peluqueriascheduler.config.RequireRol;
 import com.unax.peluqueriascheduler.generated.enums.UserRole;
-import com.unax.peluqueriascheduler.service.UnauthorizedMethodException;
-import com.unax.peluqueriascheduler.service.exceptions.userNotAuthenticatedException;
+import com.unax.peluqueriascheduler.service.exceptions.UnauthorizedMethodException;
+import com.unax.peluqueriascheduler.service.exceptions.UserNotAuthenticatedException;
 
 import io.jsonwebtoken.Claims;
 
@@ -40,7 +40,7 @@ public class AuthorizationInterceptor implements HandlerInterceptor {
         if (anotation == null) return true;
         UserRole expectedRole = anotation.value();
         Cookie cookie =WebUtils.getCookie(request, "authentication_token");
-        if (cookie == null){throw new userNotAuthenticatedException();}
+        if (cookie == null){throw new UserNotAuthenticatedException();}
         String token = cookie.getValue();
         Claims claims = autenticationService.checkJwtAndgetclaims(token);
         UserRole userRole = UserRole.valueOf(claims.get("rol", String.class));

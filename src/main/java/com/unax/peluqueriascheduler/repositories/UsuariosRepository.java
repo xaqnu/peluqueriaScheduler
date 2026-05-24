@@ -13,6 +13,9 @@ import com.unax.peluqueriascheduler.domain.Usuarios.Usuario;
 import com.unax.peluqueriascheduler.domain.Usuarios.UsuarioRequest;
 import com.unax.peluqueriascheduler.generated.enums.UserRole;
 import com.unax.peluqueriascheduler.generated.tables.records.UsuariosRecord;
+import com.unax.peluqueriascheduler.service.exceptions.DeletingUsuarioFailedException;
+import com.unax.peluqueriascheduler.service.exceptions.FailedToCreateUsuario;
+import com.unax.peluqueriascheduler.service.exceptions.UsuarioNotExistException;
 
 @Repository
 public class UsuariosRepository {
@@ -38,49 +41,62 @@ public class UsuariosRepository {
     public Usuario getUsuarioById(int id) {
         return buildUsuario(dsl.selectFrom(USUARIOS)
                   .where(USUARIOS.ID.eq(id))
-                  .fetchOne());
+                  .fetchOptional()
+                  .orElseThrow(()->new UsuarioNotExistException(id)));
     }
     @Transactional(readOnly=true)
     public Usuario getUsuarioByEmail(String email){
         return buildUsuario(dsl.selectFrom(USUARIOS)
                   .where(USUARIOS.EMAIL.eq(email))
-                  .fetchOne());
+                  .fetchOptional()
+                  .orElseThrow(()->new UsuarioNotExistException(email)));
 
     }
     public UserRole getUserRoleById(int id){
         return dsl.select(USUARIOS.ROL)
                   .from(USUARIOS)
                   .where(USUARIOS.ID.eq(id))
-                  .fetchOneInto(UserRole.class);  
+                  .fetchOptionalInto(UserRole.class)
+                  .orElseThrow(()->new UsuarioNotExistException(id));
+ 
     }
     @Transactional
-    public Usuario createUsuario(UsuarioRequest usuarioRequest){
+    public Usuario createUsuario(UsuarioRequest usuarioRequest, UserRole rol ){
         UsuariosRecord usuarioRecord=dsl.newRecord(USUARIOS,usuarioRequest);
-        return dsl.insertInto(USUARIOS)
+        return buildUsuario(dsl.insertInto(USUARIOS)
                   .set(usuarioRecord)
+                  .set(USUARIOS.ROL , rol)
                   .returning()
-                  .fetchOneInto(Usuario.class);
+                  .fetchOptional()
+                  .orElseThrow(()-> new FailedToCreateUsuario(usuarioRequest.email())));
         
 
     }
     @Transactional
     public Usuario deleteUsuario(Usuario usuario){
-        return dsl.delete(USUARIOS)
+        return buildUsuario(dsl.delete(USUARIOS)
            .where(USUARIOS.ID.eq(usuario.id()))
            .returning()
-           .fetchOneInto(Usuario.class);
-    }
+           .fetchOptional()
+           .orElseThrow(()->new DeletingUsuarioFailedException(usuario.id())));
+    }                                                                                                                                                                                              
     @Transactional
     public Usuario updateCita(Usuario usuario){
         UsuariosRecord record = dsl.newRecord(USUARIOS, usuario);
         record.changed(USUARIOS.ID, false);
         
-        return dsl.update(USUARIOS)
+        return buildUsuario(dsl.update(USUARIOS)
                   .set(record)
                   .where(USUARIOS.ID.eq(usuario.id()))
                   .returning()
-                  .fetchOptionalInto(Usuario.class)
-                  .orElseThrow(() -> new IllegalArgumentException("Cita no encontrada: " + usuario.id()));
+                  .fetchOptional()
+                  .orElseThrow(() -> new IllegalArgumentException("Cita no encontrada: " + usuario.id())));
+    }
+    public boolean existsUsuarioWithemail(String email) {
+        return dsl.selectFrom(USUARIOS)
+                  .where(USUARIOS.EMAIL.eq(email))
+                  .fetchOptional()
+                  .isPresent();
     }
 
 

@@ -2,10 +2,14 @@ package com.unax.peluqueriascheduler.domain.Citas;
 
 import java.time.LocalDateTime;
 
+
+import jakarta.validation.constraints.FutureOrPresent;
+import jakarta.validation.constraints.Positive;
+
 public record CitaRequest(
      String tipoServicio,
-     LocalDateTime timestampInicio,
-     int peluqueroId
+     @FutureOrPresent LocalDateTime timestampInicio,
+     @Positive int peluqueroId
 
 ) {
 

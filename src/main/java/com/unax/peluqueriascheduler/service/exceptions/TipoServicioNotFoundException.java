@@ -1,4 +1,4 @@
-package com.unax.peluqueriascheduler.domain.Citas.exceptions;
+package com.unax.peluqueriascheduler.service.exceptions;
 
 public class TipoServicioNotFoundException extends RuntimeException  {
     public TipoServicioNotFoundException(String tipoServicio){

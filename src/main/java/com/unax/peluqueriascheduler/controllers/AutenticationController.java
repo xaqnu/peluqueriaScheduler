@@ -7,6 +7,7 @@ import com.unax.peluqueriascheduler.Authenticacion.AutenticationService;
 import com.unax.peluqueriascheduler.domain.Usuarios.Cliente;
 import com.unax.peluqueriascheduler.domain.Usuarios.UsuarioRequest;
 
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 
 import org.springframework.http.HttpHeaders;
@@ -36,12 +37,12 @@ public class AutenticationController {
     }
 
     @PostMapping("/singIn")
-    public Cliente postSignIn(@RequestBody UsuarioRequest usuarioRequest, @RequestHeader String password) {
+    public Cliente postSignIn(@Valid @RequestBody UsuarioRequest usuarioRequest, @RequestHeader String password) {
         return autenticationService.signIn(usuarioRequest, password);
     }
 
-    @PostMapping("path")
-    public ResponseEntity<Void> postlogout(@RequestBody String entity) {
+    @PostMapping("logout")
+    public ResponseEntity<Void> postlogout() {
         ResponseCookie cookie = autenticationService.logout();
         return ResponseEntity.ok()
                              .header(HttpHeaders.SET_COOKIE, cookie.toString())

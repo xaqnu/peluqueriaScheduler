@@ -1,7 +1,6 @@
 package com.unax.peluqueriascheduler.domain.Usuarios;
 
-
-
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 public abstract sealed class Usuario permits Cliente, Peluquero, Admin{
     protected final int id;
@@ -15,9 +14,13 @@ public abstract sealed class Usuario permits Cliente, Peluquero, Admin{
         this.email = email;
         this.telefono = telefono;
     }
+    @JsonProperty("id")
     public int id() { return id; }
+    @JsonProperty("nombre")
     public String nombre() { return nombre; }
+    @JsonProperty("email")
     public String email() { return email; }
+    @JsonProperty("telefono")
     public String telefono() { return telefono; }
     @Override
     public String toString() {

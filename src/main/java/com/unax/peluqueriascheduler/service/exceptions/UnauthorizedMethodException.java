@@ -1,4 +1,4 @@
-package com.unax.peluqueriascheduler.service;
+package com.unax.peluqueriascheduler.service.exceptions;
 
 import com.unax.peluqueriascheduler.generated.enums.UserRole;
 

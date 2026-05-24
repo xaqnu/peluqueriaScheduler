@@ -1,18 +1,21 @@
 <configuration>
-    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
-        <file>logs/peluqueria.log</file>
-        <rollingPolicy class="ch.qos.logback.core.rolling.FixedWindowRollingPolicy">
-            <fileNamePattern>logs/peluqueria.%i.log</fileNamePattern>
-            <minIndex>1</minIndex>
-            <maxIndex>5</maxIndex>
-        </rollingPolicy>
-        <triggeringPolicy class="ch.qos.logback.core.rolling.SizeBasedTriggeringPolicy">
-            <maxFileSize>500MB</maxFileSize>
-        </triggeringPolicy>
-        <encoder>
-            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
-        </encoder>
-    </appender>
+<appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>logs/peluqueria.log</file>
+    <!-- Cambiamos a una política por TIEMPO y TAMAÑO -->
+    <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+        <!-- Crea un archivo por día. Si pasa de 50MB, crea peluqueria.2026-05-23.1.log -->
+        <fileNamePattern>logs/peluqueria.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+        <!-- Cada archivo individual, máximo 50MB (muy cómodo de abrir) -->
+        <maxFileSize>50MB</maxFileSize>
+        <!-- Guarda un histórico de 30 días antes de borrar los viejos -->
+        <maxHistory>30</maxHistory>
+        <!-- Límite total de la carpeta de logs en el servidor (Ej: 2GB máximo) -->
+        <totalSizeCap>2GB</totalSizeCap>
+    </rollingPolicy>
+    <encoder>
+        <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+    </encoder>
+</appender>
 
     <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
         <encoder>

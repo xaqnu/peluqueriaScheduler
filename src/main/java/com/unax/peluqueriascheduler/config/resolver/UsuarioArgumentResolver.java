@@ -11,7 +11,6 @@ import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.method.support.ModelAndViewContainer;
 
 import com.unax.peluqueriascheduler.config.RequireRol;
-import com.unax.peluqueriascheduler.domain.Usuarios.Cliente;
 import com.unax.peluqueriascheduler.domain.Usuarios.Usuario;
 import com.unax.peluqueriascheduler.generated.enums.UserRole;
 import com.unax.peluqueriascheduler.service.UsuarioService;
@@ -39,7 +38,7 @@ public class UsuarioArgumentResolver implements HandlerMethodArgumentResolver {
     public Object resolveArgument(@NonNull MethodParameter parameter, @Nullable ModelAndViewContainer mavContainer,
             @NonNull NativeWebRequest webRequest, @Nullable WebDataBinderFactory binderFactory) throws Exception {
         Integer userId = ((Integer ) webRequest.getAttribute(USER_ID, NativeWebRequest.SCOPE_REQUEST)).intValue();
-        UserRole userRole = UserRole.valueOf((String) webRequest.getAttribute(USER_ROLE, NativeWebRequest.SCOPE_REQUEST));
+        UserRole userRole =  (UserRole) webRequest.getAttribute(USER_ROLE, NativeWebRequest.SCOPE_REQUEST);
         switch (userRole) {
             case CLIENTE:
                 return usuarioService.getUsuarioById(userId).toCliente();

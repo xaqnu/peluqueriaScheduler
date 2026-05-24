@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.unax.peluqueriascheduler.dbfilters.CitasFilter;
 import com.unax.peluqueriascheduler.dbfilters.HuecoFilter;
+import com.unax.peluqueriascheduler.dbfilters.HuecoFilterRequest;
 import com.unax.peluqueriascheduler.domain.Citas.Cita;
 import com.unax.peluqueriascheduler.domain.Citas.CitaRequest;
 
@@ -21,6 +22,8 @@ import com.unax.peluqueriascheduler.repositories.UsuariosRepository;
 import com.unax.peluqueriascheduler.service.exceptions.CitaCanceladaNoPuedeConfirmarseException;
 import com.unax.peluqueriascheduler.service.exceptions.HuecoNoDisponibleError;
 import com.unax.peluqueriascheduler.service.exceptions.UnauthorizedCitaAccessException;
+
+import jakarta.validation.Valid;
 
 
 
@@ -55,7 +58,7 @@ public class CitasService {
         return citasRepository.getCitasByFilter(filter);
     }
 
-
+    
     public Cita getCitaById(Cliente cliente,int id) {
         CitasFilter filter = CitasFilter.builder()
                                         .cliente(cliente)
@@ -63,12 +66,13 @@ public class CitasService {
                                         .build();
         List<Cita> citas =citasRepository.getCitasByFilter(filter);
         if (citas.isEmpty()) {throw new UnauthorizedCitaAccessException(id,cliente.id());}                                
-        return citasRepository.getCitasByFilter(filter).get(0);
+        return citas.get(0);
     }
 
-
-    public List<Hueco> getHuecosDisponiblesByFilter(HuecoFilter filter) {
-        return huecosRepository.getHuecosByFilter(filter);
+    @Transactional(readOnly = true)
+    public List<Hueco> getHuecosDisponiblesByFilter(HuecoFilterRequest filterRequest) {
+        int duracionMinutos = tiposServicioRepository.getDuracion(filterRequest.tipoServicio());
+        return huecosRepository.getHuecosByFilter(filterRequest.toFilter(duracionMinutos));
     }
 
     @Transactional

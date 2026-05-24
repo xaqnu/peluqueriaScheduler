@@ -11,7 +11,8 @@ import com.unax.peluqueriascheduler.domain.Citas.EstadoCita;
 import com.unax.peluqueriascheduler.domain.Usuarios.Cliente;
 import com.unax.peluqueriascheduler.domain.Usuarios.Peluquero;
 import com.unax.peluqueriascheduler.generated.tables.records.CitasRecord;
-
+import com.unax.peluqueriascheduler.service.exceptions.CitaFailedToCreateException;
+import com.unax.peluqueriascheduler.service.exceptions.CitaNotExistsException;
 
 import static com.unax.peluqueriascheduler.generated.Tables.CITAS;
 import static com.unax.peluqueriascheduler.generated.Tables.TIPOS_SERVICIO;
@@ -28,7 +29,8 @@ public class CitasRepository {
     public Cita getCitaById(int id) {
         return dsl.selectFrom(CITAS)
                   .where(CITAS.ID.eq(id))
-                  .fetchOneInto(Cita.class);
+                  .fetchOptionalInto(Cita.class)
+                  .orElseThrow(()->new CitaNotExistsException(id));
     }
 
     
@@ -51,7 +53,8 @@ public class CitasRepository {
             .set(CITAS.TIMESTAMP_INICIO,cita.timestampInicio())
             .set(CITAS.ESTADO, EstadoCita.PENDIENTE.name())
             .returning()
-            .fetchOneInto(Cita.class);
+            .fetchOptionalInto(Cita.class)
+            .orElseThrow(()->new CitaFailedToCreateException());
     }
     @Transactional
     public Cita updateCita(Cita cita){

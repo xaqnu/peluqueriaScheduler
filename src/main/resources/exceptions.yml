@@ -1,0 +1,68 @@
+app:
+  errors:
+    mappings:
+      # --- EXCEPCIONES DE SPRING (Formularios) 400 ---
+      # Módulo 0: General
+      "MethodArgumentNotValidException":
+        code: "SCH-400"
+        status: 400
+
+      # --- NO AUTENTICADO / LOGIN 401 ---
+      # Módulo 1: Autenticación
+      "AuthenticationFailedException":
+        code: "SCH-410"
+        status: 401
+      "InvalidTokenException":
+        code: "SCH-411"
+        status: 401
+      "NotSignedInException":
+        code: "SCH-412"
+        status: 401
+      "UserNotAuthenticatedException": 
+        code: "SCH-413"
+        status: 401
+
+      # --- SIN PERMISOS / SEGURIDAD 403 ---
+      # Módulo 2: Permisos
+      "UnauthorizedCitaAccessException": # Corregido el dígito que faltaba
+        code: "SCH-420"
+        status: 403
+      "UnauthorizedMethodException":
+        code: "SCH-421"
+        status: 403
+
+      # --- NO ENCONTRADO 404 ---
+      # Módulo 3: Citas / Módulo 4: Usuarios y Servicios
+      "CitaNotExistsException":
+        code: "SCH-430"
+        status: 404
+      "UsuarioNotExistException":
+        code: "SCH-440"
+        status: 404
+      "TipoServicioNotFoundException":
+        code: "SCH-441"
+        status: 404
+
+      # --- CONFLICTOS DE NEGOCIO 409 ---
+      # Módulo 5: Negocio
+      "HuecoNoDisponibleError":
+        code: "SCH-450"
+        status: 409
+      "CitaCanceladaNoPuedeConfirmarseException":
+        code: "SCH-451"
+        status: 409
+      "EmailAlreadyExistsException":
+        code: "SCH-452"
+        status: 409
+
+      # --- ERRORES INTERNOS 500 ---
+      # Módulo 3: Citas / Módulo 4: Usuarios
+      "CitaFailedToCreateException":
+        code: "SCH-530"
+        status: 500
+      "DeletingUsuarioFailedException":
+        code: "SCH-540"
+        status: 500
+      "FailedToCreateUsuario":
+        code: "SCH-541"
+        status: 500
