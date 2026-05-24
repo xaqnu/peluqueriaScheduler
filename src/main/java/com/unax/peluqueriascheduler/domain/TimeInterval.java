@@ -1,4 +1,4 @@
-package com.unax.peluqueriascheduler.utils;
+package com.unax.peluqueriascheduler.domain;
 
 import java.time.LocalTime;
 

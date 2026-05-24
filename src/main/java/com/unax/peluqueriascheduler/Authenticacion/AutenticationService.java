@@ -4,9 +4,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
-import static com.unax.peluqueriascheduler.config.interceptor.AuthorizationInterceptor.USER_ROLE;
-
 import java.nio.charset.StandardCharsets;
+import java.security.SecureRandom;
+import java.util.stream.Collectors;
 
 import javax.crypto.SecretKey;
 
@@ -72,15 +72,8 @@ public class AutenticationService {
                              .build();
     }
     @Transactional
-    public Cliente signIn(UsuarioRequest request, String password){
-        String email = request.email();
-        if (usuarioRepository.existsUsuarioWithemail(email)){
-            throw new EmailAlreadyExistsException(email);
-        }
-        String hash = encoder.encode(password);
-        Cliente cliente = usuarioRepository.createUsuario(request,UserRole.CLIENTE).toCliente();
-        credencialesRepository.sethash(email, hash);
-        return cliente;
+    public String signIn(UsuarioRequest request, String password){
+       return  generarUsuario(UserRole.CLIENTE, request, password);
     }
     public ResponseCookie logout(){
         return ResponseCookie.from("authentication_token", null)
@@ -101,5 +94,32 @@ public class AutenticationService {
         }catch (Exception e){
             throw new InvalidTokenException();
         }   
+    }
+
+	public void changePassword(String email, String password) {
+        String hash = encoder.encode(password);
+        credencialesRepository.sethash(email, hash);
+	}
+    @Transactional
+    public String generarUsuario(UserRole role, UsuarioRequest request, String password) {
+        String email = request.email();
+        if (usuarioRepository.existsUsuarioWithemail(email)){
+            throw new EmailAlreadyExistsException(email);
+        }
+        boolean mostrar =false;
+        if (password == null){password = generarPasswordTemporal();  mostrar=true;}
+        String hash = encoder.encode(password);
+        if (!mostrar) {password = "***";}
+        usuarioRepository.createUsuario(request,role);
+        credencialesRepository.createhash(email, hash);
+
+        return password;
+    }
+    private String generarPasswordTemporal() {
+        String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%";
+        SecureRandom random = new SecureRandom();
+        return random.ints(16, 0, chars.length())
+                     .mapToObj(i -> String.valueOf(chars.charAt(i)))
+                     .collect(Collectors.joining());
     }
 }

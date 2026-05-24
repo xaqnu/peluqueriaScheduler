@@ -1,11 +1,13 @@
 package com.unax.peluqueriascheduler.dbfilters;
 
 import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.Map;
 
+import com.unax.peluqueriascheduler.domain.TimeInterval;
 import com.unax.peluqueriascheduler.domain.Citas.EstadoCita;
-import com.unax.peluqueriascheduler.utils.TimeInterval;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Max;
@@ -14,7 +16,7 @@ import jakarta.validation.constraints.Positive;
 
 public record CitasFilterRequest (
     @Positive Integer id,
-    @Positive Integer tipoServicioId,
+    String  tipoServicio,
     @Pattern(regexp = "CONFIRMADA|PENDIENTE|CANCELADA")
     String estado,
     @Pattern(regexp = "CONFIRMADA|PENDIENTE|CANCELADA")
@@ -29,15 +31,15 @@ public record CitasFilterRequest (
     example = "{\"1\": [{\"start\": \"09:00:00\", \"end\": \"11:00:00\"}, {\"start\": \"16:00:00\", \"end\": \"18:00:00\"}], \"3\": [{\"start\": \"10:00:00\", \"end\": \"12:00:00\"}]}"
     )   
     Map<Integer,List<TimeInterval>> rangosHorarios,
-    LocalDateTime desde,
-    LocalDateTime hasta
+    OffsetDateTime desde,
+    OffsetDateTime hasta
 )  {
 
     
     public CitasFilter toFilter() {
         return CitasFilter.builder()
                           .id(id)
-                          .tipoServicioId(tipoServicioId)
+                          .tipoServicio(tipoServicio)
                           .estado(EstadoCita.valueOf(estado))
                           .noestado(EstadoCita.valueOf(estado))
                           .dia(dia)
@@ -46,8 +48,8 @@ public record CitasFilterRequest (
                           .anio(anio)
                           .diaSemana(diaSemana)
                           .rangosHorarios(rangosHorarios)
-                          .desde(desde)
-                          .hasta(hasta)
+                          .desde(desde.atZoneSameInstant(ZoneId.of("Europe/Madrid")).toLocalDateTime())
+                          .hasta(hasta.atZoneSameInstant(ZoneId.of("Europe/Madrid")).toLocalDateTime())
                           .build();
     }
     

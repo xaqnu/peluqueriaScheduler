@@ -30,6 +30,9 @@ app:
       "UnauthorizedMethodException":
         code: "SCH-421"
         status: 403
+      "UnauthorizedUserAccessException":
+        code: "SCH-422"
+        status: 403
 
       # --- NO ENCONTRADO 404 ---
       # Módulo 3: Citas / Módulo 4: Usuarios y Servicios

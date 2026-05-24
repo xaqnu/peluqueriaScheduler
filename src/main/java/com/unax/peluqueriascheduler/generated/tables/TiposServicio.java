@@ -9,13 +9,11 @@ import com.unax.peluqueriascheduler.generated.Public;
 import com.unax.peluqueriascheduler.generated.tables.Citas.CitasPath;
 import com.unax.peluqueriascheduler.generated.tables.records.TiposServicioRecord;
 
-import java.math.BigDecimal;
 import java.util.Collection;
 
 import org.jooq.Condition;
 import org.jooq.Field;
 import org.jooq.ForeignKey;
-import org.jooq.Identity;
 import org.jooq.InverseForeignKey;
 import org.jooq.Name;
 import org.jooq.Path;
@@ -57,11 +55,6 @@ public class TiposServicio extends TableImpl<TiposServicioRecord> {
     }
 
     /**
-     * The column <code>public.tipos_servicio.id</code>.
-     */
-    public final TableField<TiposServicioRecord, Integer> ID = createField(DSL.name("id"), SQLDataType.INTEGER.nullable(false).identity(true), this, "");
-
-    /**
      * The column <code>public.tipos_servicio.nombre</code>.
      */
     public final TableField<TiposServicioRecord, String> NOMBRE = createField(DSL.name("nombre"), SQLDataType.VARCHAR(100).nullable(false), this, "");
@@ -70,11 +63,6 @@ public class TiposServicio extends TableImpl<TiposServicioRecord> {
      * The column <code>public.tipos_servicio.duracion_minutos</code>.
      */
     public final TableField<TiposServicioRecord, Integer> DURACION_MINUTOS = createField(DSL.name("duracion_minutos"), SQLDataType.INTEGER.nullable(false), this, "");
-
-    /**
-     * The column <code>public.tipos_servicio.precio</code>.
-     */
-    public final TableField<TiposServicioRecord, BigDecimal> PRECIO = createField(DSL.name("precio"), SQLDataType.NUMERIC(10, 2).nullable(false), this, "");
 
     private TiposServicio(Name alias, Table<TiposServicioRecord> aliased) {
         this(alias, aliased, (Field<?>[]) null, null);
@@ -144,11 +132,6 @@ public class TiposServicio extends TableImpl<TiposServicioRecord> {
     }
 
     @Override
-    public Identity<TiposServicioRecord, Integer> getIdentity() {
-        return (Identity<TiposServicioRecord, Integer>) super.getIdentity();
-    }
-
-    @Override
     public UniqueKey<TiposServicioRecord> getPrimaryKey() {
         return Keys.TIPOS_SERVICIO_PKEY;
     }
@@ -160,7 +143,7 @@ public class TiposServicio extends TableImpl<TiposServicioRecord> {
      */
     public CitasPath citas() {
         if (_citas == null)
-            _citas = new CitasPath(this, null, Keys.CITAS__CITAS_TIPO_SERVICIO_ID_FKEY.getInverseKey());
+            _citas = new CitasPath(this, null, Keys.CITAS__CITAS_TIPO_SERVICIO_FKEY.getInverseKey());
 
         return _citas;
     }

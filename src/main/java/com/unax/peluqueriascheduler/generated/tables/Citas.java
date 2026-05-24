@@ -77,9 +77,9 @@ public class Citas extends TableImpl<CitasRecord> {
     public final TableField<CitasRecord, Integer> PELUQUERO_ID = createField(DSL.name("peluquero_id"), SQLDataType.INTEGER.nullable(false), this, "");
 
     /**
-     * The column <code>public.citas.tipo_servicio_id</code>.
+     * The column <code>public.citas.tipo_servicio</code>.
      */
-    public final TableField<CitasRecord, Integer> TIPO_SERVICIO_ID = createField(DSL.name("tipo_servicio_id"), SQLDataType.INTEGER.nullable(false), this, "");
+    public final TableField<CitasRecord, String> TIPO_SERVICIO = createField(DSL.name("tipo_servicio"), SQLDataType.VARCHAR(100).nullable(false), this, "");
 
     /**
      * The column <code>public.citas.timestamp_inicio</code>.
@@ -180,7 +180,7 @@ public class Citas extends TableImpl<CitasRecord> {
 
     @Override
     public List<ForeignKey<CitasRecord, ?>> getReferences() {
-        return Arrays.asList(Keys.CITAS__CITAS_CLIENTE_ID_FKEY, Keys.CITAS__CITAS_PELUQUERO_ID_FKEY, Keys.CITAS__CITAS_TIPO_SERVICIO_ID_FKEY);
+        return Arrays.asList(Keys.CITAS__CITAS_CLIENTE_ID_FKEY, Keys.CITAS__CITAS_PELUQUERO_ID_FKEY, Keys.CITAS__CITAS_TIPO_SERVICIO_FKEY);
     }
 
     private transient UsuariosPath _citasClienteIdFkey;
@@ -217,7 +217,7 @@ public class Citas extends TableImpl<CitasRecord> {
      */
     public TiposServicioPath tiposServicio() {
         if (_tiposServicio == null)
-            _tiposServicio = new TiposServicioPath(this, Keys.CITAS__CITAS_TIPO_SERVICIO_ID_FKEY, null);
+            _tiposServicio = new TiposServicioPath(this, Keys.CITAS__CITAS_TIPO_SERVICIO_FKEY, null);
 
         return _tiposServicio;
     }

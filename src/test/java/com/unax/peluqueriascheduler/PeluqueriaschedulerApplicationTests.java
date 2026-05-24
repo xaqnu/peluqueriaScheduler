@@ -19,6 +19,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 
 import com.unax.peluqueriascheduler.dbfilters.CitasFilter;
+import com.unax.peluqueriascheduler.domain.TimeInterval;
 import com.unax.peluqueriascheduler.domain.Citas.Cita;
 import com.unax.peluqueriascheduler.domain.Citas.CitaRequest;
 import com.unax.peluqueriascheduler.domain.Citas.EstadoCita;
@@ -26,7 +27,6 @@ import com.unax.peluqueriascheduler.domain.Usuarios.Cliente;
 import com.unax.peluqueriascheduler.domain.Usuarios.Peluquero;
 import com.unax.peluqueriascheduler.repositories.CitasRepository;
 import com.unax.peluqueriascheduler.repositories.UsuariosRepository;
-import com.unax.peluqueriascheduler.utils.TimeInterval;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -50,14 +50,14 @@ class PeluqueriaschedulerApplicationTests {
 			1,
 			1,
 			2,
-			3,
+			"Corte",
 		    LocalDateTime.now(), 
 			LocalDateTime.now().plusHours(1), 
 			EstadoCita.PENDIENTE
 		                  );
 		assertThat(cita.clientId()).isEqualTo(1);
 		assertThat(cita.peluqueroId()).isEqualTo(2);
-		assertThat(cita.tipoServicioId()).isEqualTo(3);
+		assertThat(cita.tipoServicio()).isEqualTo("Corte");
 		// Aquí puedes agregar pruebas para verificar que las citas se crean correctamente
 	}
 	@Test
@@ -67,7 +67,7 @@ class PeluqueriaschedulerApplicationTests {
 				-1,
 				1,
 				2,
-				3,
+				"Corte",
 			    LocalDateTime.now(), 
 				LocalDateTime.now().plusHours(1), 
 				EstadoCita.PENDIENTE
@@ -82,7 +82,7 @@ class PeluqueriaschedulerApplicationTests {
 				1,
 				1,
 				2,
-				3,
+				"Corte",
 			    null, 
 				LocalDateTime.now().plusHours(1), 
 				EstadoCita.PENDIENTE
@@ -96,7 +96,7 @@ class PeluqueriaschedulerApplicationTests {
 				1,
 				1,
 				2,
-				3,
+				"Corte",
 			    LocalDateTime.now(), 
 				null, 
 				EstadoCita.PENDIENTE
@@ -110,7 +110,7 @@ class PeluqueriaschedulerApplicationTests {
 				1,
 				1,
 				2,
-				3,
+				"Corte",
 			    LocalDateTime.now(), 
 				LocalDateTime.now().minusHours(1), 
 				EstadoCita.PENDIENTE
@@ -125,7 +125,7 @@ class PeluqueriaschedulerApplicationTests {
 				1,
 				1,
 				2,
-				3,
+				"Corte",
 			    LocalDateTime.now(), 
 				LocalDateTime.now().plusHours(1), 
 				null
@@ -140,7 +140,7 @@ class PeluqueriaschedulerApplicationTests {
 				1,
 				-1,
 				2,
-				3,
+				"Corte",
 			    LocalDateTime.now(), 
 				LocalDateTime.now().plusHours(1), 
 				EstadoCita.PENDIENTE
@@ -154,27 +154,14 @@ class PeluqueriaschedulerApplicationTests {
 				1,
 				1,
 				-2,
-				3,
+				"Corte",
 			    LocalDateTime.now(), 
 				LocalDateTime.now().plusHours(1), 
 				EstadoCita.PENDIENTE
 			);
 		});	
 	}
-	@Test
-	void citaCannotHaveNonPositiveTipoServicioId() {
-		assertThrows(IllegalArgumentException.class, () -> {
-			new Cita(	
-				1,
-				1,
-				2,
-				-3,
-			    LocalDateTime.now(), 
-				LocalDateTime.now().plusHours(1), 
-				EstadoCita.PENDIENTE
-			);
-		});
-	}
+
 
 	@Test
 	void citaRequestCanBeCreated() {
@@ -240,7 +227,6 @@ class PeluqueriaschedulerApplicationTests {
 		assertThat(cita).isNotNull();
 		assertThat(cita.clientId()).isEqualTo(cliente.id());
 		assertThat(cita.peluqueroId()).isEqualTo(peluquero.id());
-		assertThat(cita.tipoServicioId()).isGreaterThan(0);
 		assertThat(cita.timestampInicio()).isEqualTo(citaRequest.timestampInicio());
 		assertThat(cita.estado()).isEqualTo(EstadoCita.PENDIENTE);	
 	}
@@ -301,9 +287,9 @@ class PeluqueriaschedulerApplicationTests {
 				"peluqueroId=1 solo devuelve citas del peluquero 1"
 			),
 			Arguments.of(
-				CitasFilter.builder().tipoServicioId(1).build(),
-				(Predicate<List<Cita>>) citas -> citas.stream().allMatch(c -> c.tipoServicioId() == 1),
-				"tipoServicioId=1 solo devuelve citas de ese servicio"
+				CitasFilter.builder().tipoServicio("Corte").build(),
+				(Predicate<List<Cita>>) citas -> citas.stream().allMatch(c -> c.tipoServicio().equals("Corte")),
+				"tipoServicio=Corte solo devuelve citas de ese servicio"
 			),
 			Arguments.of(
 				CitasFilter.builder().estado(EstadoCita.CONFIRMADA).build(),

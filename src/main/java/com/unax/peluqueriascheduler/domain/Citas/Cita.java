@@ -7,7 +7,7 @@ public record Cita (
      int id,
      int clientId,
      int peluqueroId,
-     int tipoServicioId,
+     String tipoServicio,
      LocalDateTime timestampInicio,
      LocalDateTime timestampFin,
      EstadoCita estado
@@ -17,7 +17,6 @@ public record Cita (
         if (id <= 0) throw new IllegalArgumentException("id debe ser positivo");
         if (clientId <= 0) throw new IllegalArgumentException("clienteId debe ser positivo");
         if (peluqueroId <= 0) throw new IllegalArgumentException("peluqueroId debe ser positivo");
-        if (tipoServicioId <= 0) throw new IllegalArgumentException("tipoServicioId debe ser positivo");
         if (timestampInicio == null) throw new IllegalArgumentException("timestampInicio no puede ser null");
         if (timestampFin == null) throw new IllegalArgumentException("timestampFin no puede ser null");
         if (timestampFin.isBefore(timestampInicio)) throw new IllegalArgumentException("timestampFin debe ser después de timestampInicio");

@@ -1,10 +1,12 @@
 package com.unax.peluqueriascheduler.dbfilters;
 
 import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.Map;
 
-import com.unax.peluqueriascheduler.utils.TimeInterval;
+import com.unax.peluqueriascheduler.domain.TimeInterval;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Future;
@@ -15,8 +17,8 @@ import jakarta.validation.constraints.Positive;
 public record HuecoFilterRequest(
 
     @Positive Integer peluqueroId,
-    @Future LocalDateTime desde,
-    @Future LocalDateTime hasta,
+    @Future OffsetDateTime desde,
+    @Future OffsetDateTime hasta,
     String tipoServicio,
     @Positive @Max(31) Integer dia,
     @Positive @Max(53) Integer semana,
@@ -34,8 +36,8 @@ public record HuecoFilterRequest(
     public HuecoFilter toFilter(int duracionMinutos) {
         return HuecoFilter.builder()
             .peluqueroId(peluqueroId)
-            .desde(desde)
-            .hasta(hasta)
+            .desde(desde.atZoneSameInstant(ZoneId.of("Europe/Madrid")).toLocalDateTime())
+            .hasta(hasta.atZoneSameInstant(ZoneId.of("Europe/Madrid")).toLocalDateTime())
             .duracionMinutos(duracionMinutos)
             .dia(dia)
             .semana(semana)

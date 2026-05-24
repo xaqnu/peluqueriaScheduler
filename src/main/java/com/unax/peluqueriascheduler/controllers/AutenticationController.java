@@ -29,7 +29,7 @@ public class AutenticationController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<Void> postLogin( @RequestBody @Email String email,@RequestHeader String password) {
+    public ResponseEntity<Void> postLogin( @RequestHeader("X-Email") @Email String email,@RequestHeader("X-Password") String password) {
         ResponseCookie cookie = autenticationService.login(email, password);
         return ResponseEntity.ok()
                              .header(HttpHeaders.SET_COOKIE, cookie.toString())
@@ -37,17 +37,18 @@ public class AutenticationController {
     }
 
     @PostMapping("/singIn")
-    public Cliente postSignIn(@Valid @RequestBody UsuarioRequest usuarioRequest, @RequestHeader String password) {
+    public String postSignIn(@Valid @RequestBody UsuarioRequest usuarioRequest, @RequestHeader String password) {
         return autenticationService.signIn(usuarioRequest, password);
     }
 
-    @PostMapping("logout")
+    @PostMapping("/logout")
     public ResponseEntity<Void> postlogout() {
         ResponseCookie cookie = autenticationService.logout();
         return ResponseEntity.ok()
                              .header(HttpHeaders.SET_COOKIE, cookie.toString())
                              .build();
     }
+
     
     
     

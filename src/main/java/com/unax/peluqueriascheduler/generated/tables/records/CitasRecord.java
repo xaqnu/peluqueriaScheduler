@@ -63,17 +63,17 @@ public class CitasRecord extends UpdatableRecordImpl<CitasRecord> {
     }
 
     /**
-     * Setter for <code>public.citas.tipo_servicio_id</code>.
+     * Setter for <code>public.citas.tipo_servicio</code>.
      */
-    public void setTipoServicioId(Integer value) {
+    public void setTipoServicio(String value) {
         set(3, value);
     }
 
     /**
-     * Getter for <code>public.citas.tipo_servicio_id</code>.
+     * Getter for <code>public.citas.tipo_servicio</code>.
      */
-    public Integer getTipoServicioId() {
-        return (Integer) get(3);
+    public String getTipoServicio() {
+        return (String) get(3);
     }
 
     /**
@@ -141,13 +141,13 @@ public class CitasRecord extends UpdatableRecordImpl<CitasRecord> {
     /**
      * Create a detached, initialised CitasRecord
      */
-    public CitasRecord(Integer id, Integer clienteId, Integer peluqueroId, Integer tipoServicioId, LocalDateTime timestampInicio, LocalDateTime timestampFin, String estado) {
+    public CitasRecord(Integer id, Integer clienteId, Integer peluqueroId, String tipoServicio, LocalDateTime timestampInicio, LocalDateTime timestampFin, String estado) {
         super(Citas.CITAS);
 
         setId(id);
         setClienteId(clienteId);
         setPeluqueroId(peluqueroId);
-        setTipoServicioId(tipoServicioId);
+        setTipoServicio(tipoServicio);
         setTimestampInicio(timestampInicio);
         setTimestampFin(timestampFin);
         setEstado(estado);

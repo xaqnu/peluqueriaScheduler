@@ -42,14 +42,10 @@ public class CitasRepository {
     }
     @Transactional
     public Cita createCita(CitaRequest cita, Cliente cliente,Peluquero peluquero){
-        int tipoServicioId = dsl.selectFrom(TIPOS_SERVICIO)
-                                .where(TIPOS_SERVICIO.NOMBRE.eq(cita.tipoServicio()))
-                                .fetchOptional(TIPOS_SERVICIO.ID)
-                                .orElseThrow(() -> new IllegalArgumentException("Tipo de servicio no encontrado: " + cita.tipoServicio()));
         return dsl.insertInto(CITAS)
             .set(CITAS.CLIENTE_ID,cliente.id())
             .set(CITAS.PELUQUERO_ID,peluquero.id()) 
-            .set(CITAS.TIPO_SERVICIO_ID,tipoServicioId)
+            .set(CITAS.TIPO_SERVICIO,cita.tipoServicio())
             .set(CITAS.TIMESTAMP_INICIO,cita.timestampInicio())
             .set(CITAS.ESTADO, EstadoCita.PENDIENTE.name())
             .returning()

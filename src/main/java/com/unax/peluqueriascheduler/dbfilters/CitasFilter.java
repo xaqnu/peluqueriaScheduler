@@ -15,19 +15,19 @@ import org.jooq.DSLContext;
 import org.jooq.DatePart;
 import org.jooq.impl.DSL;
 
+import com.unax.peluqueriascheduler.domain.TimeInterval;
 import com.unax.peluqueriascheduler.domain.Citas.EstadoCita;
 import com.unax.peluqueriascheduler.domain.Usuarios.Cliente;
 import com.unax.peluqueriascheduler.domain.Usuarios.Peluquero;
-import com.unax.peluqueriascheduler.utils.TimeInterval;
 
 import lombok.Builder;
 
-@Builder
+@Builder(toBuilder = true)
 public record CitasFilter( 
     Integer id,
     Cliente cliente,
     Peluquero peluquero,
-    Integer tipoServicioId,
+    String tipoServicio,
     EstadoCita estado,
     EstadoCita noestado,
     Integer dia,
@@ -60,8 +60,8 @@ public record CitasFilter(
         if (peluquero!= null) {
             builder.add(CITAS.PELUQUERO_ID.eq(peluquero.id()));
         }
-        if (tipoServicioId != null) {
-            builder.add(CITAS.TIPO_SERVICIO_ID.eq(tipoServicioId));
+        if (tipoServicio != null) {
+            builder.add(CITAS.TIPO_SERVICIO.eq(tipoServicio));
         }
         if (estado != null) {
             builder.add(CITAS.ESTADO.eq(estado.name()));
@@ -105,5 +105,12 @@ public record CitasFilter(
             schedulcondition = schedulcondition.or(dayCondition.and(timeCondition));
         }
         return schedulcondition;
+    }
+    public CitasFilter withCliente(Cliente cliente) {
+        return this.toBuilder().cliente(cliente).build();
+    }
+
+    public CitasFilter withPeluquero(Peluquero peluquero) {
+        return this.toBuilder().peluquero(peluquero).build();
     }
 }

@@ -1,3 +1,4 @@
+
 CREATE TYPE user_role AS ENUM ('ADMIN', 'CLIENTE', 'PELUQUERO');
 
 CREATE TABLE usuarios (
@@ -9,17 +10,15 @@ CREATE TABLE usuarios (
 );
 
 CREATE TABLE tipos_servicio (
-    id SERIAL PRIMARY KEY,
-    nombre VARCHAR(100) NOT NULL,
-    duracion_minutos INT NOT NULL,
-    precio DECIMAL(10,2) NOT NULL
+    nombre VARCHAR(100)  PRIMARY KEY,
+    duracion_minutos INT NOT NULL
 );
 
 CREATE TABLE citas (
     id SERIAL PRIMARY KEY,
     cliente_id INT NOT NULL REFERENCES usuarios(id),
     peluquero_id INT NOT NULL REFERENCES usuarios(id),
-    tipo_servicio_id INT NOT NULL REFERENCES tipos_servicio(id),
+    tipo_servicio VARCHAR(100)  NOT NULL REFERENCES tipos_servicio(nombre),
     timestamp_inicio TIMESTAMP NOT NULL,
     timestamp_fin TIMESTAMP NOT NULL,
     estado VARCHAR(20) NOT NULL

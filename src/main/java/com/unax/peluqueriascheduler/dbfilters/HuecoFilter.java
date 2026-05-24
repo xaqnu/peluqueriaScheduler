@@ -15,7 +15,7 @@ import org.jooq.DSLContext;
 import org.jooq.DatePart;
 import org.jooq.impl.DSL;
 
-import com.unax.peluqueriascheduler.utils.TimeInterval;
+import com.unax.peluqueriascheduler.domain.TimeInterval;
 
 import lombok.Builder;
 @Builder

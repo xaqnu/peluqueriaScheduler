@@ -6,8 +6,6 @@ package com.unax.peluqueriascheduler.generated.tables.records;
 
 import com.unax.peluqueriascheduler.generated.tables.TiposServicio;
 
-import java.math.BigDecimal;
-
 import org.jooq.Record1;
 import org.jooq.impl.UpdatableRecordImpl;
 
@@ -21,59 +19,31 @@ public class TiposServicioRecord extends UpdatableRecordImpl<TiposServicioRecord
     private static final long serialVersionUID = 1L;
 
     /**
-     * Setter for <code>public.tipos_servicio.id</code>.
-     */
-    public void setId(Integer value) {
-        set(0, value);
-    }
-
-    /**
-     * Getter for <code>public.tipos_servicio.id</code>.
-     */
-    public Integer getId() {
-        return (Integer) get(0);
-    }
-
-    /**
      * Setter for <code>public.tipos_servicio.nombre</code>.
      */
     public void setNombre(String value) {
-        set(1, value);
+        set(0, value);
     }
 
     /**
      * Getter for <code>public.tipos_servicio.nombre</code>.
      */
     public String getNombre() {
-        return (String) get(1);
+        return (String) get(0);
     }
 
     /**
      * Setter for <code>public.tipos_servicio.duracion_minutos</code>.
      */
     public void setDuracionMinutos(Integer value) {
-        set(2, value);
+        set(1, value);
     }
 
     /**
      * Getter for <code>public.tipos_servicio.duracion_minutos</code>.
      */
     public Integer getDuracionMinutos() {
-        return (Integer) get(2);
-    }
-
-    /**
-     * Setter for <code>public.tipos_servicio.precio</code>.
-     */
-    public void setPrecio(BigDecimal value) {
-        set(3, value);
-    }
-
-    /**
-     * Getter for <code>public.tipos_servicio.precio</code>.
-     */
-    public BigDecimal getPrecio() {
-        return (BigDecimal) get(3);
+        return (Integer) get(1);
     }
 
     // -------------------------------------------------------------------------
@@ -81,7 +51,7 @@ public class TiposServicioRecord extends UpdatableRecordImpl<TiposServicioRecord
     // -------------------------------------------------------------------------
 
     @Override
-    public Record1<Integer> key() {
+    public Record1<String> key() {
         return (Record1) super.key();
     }
 
@@ -99,13 +69,11 @@ public class TiposServicioRecord extends UpdatableRecordImpl<TiposServicioRecord
     /**
      * Create a detached, initialised TiposServicioRecord
      */
-    public TiposServicioRecord(Integer id, String nombre, Integer duracionMinutos, BigDecimal precio) {
+    public TiposServicioRecord(String nombre, Integer duracionMinutos) {
         super(TiposServicio.TIPOS_SERVICIO);
 
-        setId(id);
         setNombre(nombre);
         setDuracionMinutos(duracionMinutos);
-        setPrecio(precio);
         resetChangedOnNotNull();
     }
 }
