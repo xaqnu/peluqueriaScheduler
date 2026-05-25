@@ -52,7 +52,7 @@ http://localhost:8080/swagger-ui.html
 
 Para que puedas interactuar con la API en Swagger y validar el control de accesos por roles, la base de datos se inicializa con los siguientes usuarios de prueba (todos comparten la misma contraseña):
 
-**Contraseña para todos:** `password123` *(o la correspondiente a tu hash BCrypt)*
+**Contraseña para todos:** `password` *(o la correspondiente a tu hash BCrypt)*
 
 | Nombre | Email (Usuario) | Rol / Permisos |
 | :--- | :--- | :--- |
