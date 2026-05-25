@@ -61,4 +61,4 @@ Para que puedas interactuar con la API en Swagger y validar el control de acceso
 | **Carlos López** | `carlos@test.com` | `PELUQUERO` (Agenda de 6 semanas, L-S 10:00 a 19:00/15:00) |
 | **Juan Pérez** | `juan@test.com` | `CLIENTE` (Usuario regular para reserva de citas) |
 
-> ⚠️ **Nota importante sobre los filtros de fecha:** Los datos de prueba contienen citas de ejemplo con fechas fijas ubicadas en **mayo de 2026**.
+> ⚠️ **Nota importante  Los datos de prueba contienen citas de ejemplo con fechas en las semanas posteriores a la fecha actual.
