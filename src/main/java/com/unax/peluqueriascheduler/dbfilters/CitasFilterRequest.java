@@ -1,6 +1,5 @@
 package com.unax.peluqueriascheduler.dbfilters;
 
-import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
 import java.util.List;
@@ -13,9 +12,10 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
 
 public record CitasFilterRequest (
-    @Positive Integer id,
+    @PositiveOrZero Integer id,
     String  tipoServicio,
     @Pattern(regexp = "CONFIRMADA|PENDIENTE|CANCELADA")
     String estado,
@@ -48,8 +48,8 @@ public record CitasFilterRequest (
                           .anio(anio)
                           .diaSemana(diaSemana)
                           .rangosHorarios(rangosHorarios)
-                          .desde(desde.atZoneSameInstant(ZoneId.of("Europe/Madrid")).toLocalDateTime())
-                          .hasta(hasta.atZoneSameInstant(ZoneId.of("Europe/Madrid")).toLocalDateTime())
+                          .desde(desde != null ? desde.atZoneSameInstant(ZoneId.of("Europe/Madrid")).toLocalDateTime() : null)
+                          .hasta(hasta != null ? hasta.atZoneSameInstant(ZoneId.of("Europe/Madrid")).toLocalDateTime() : null)
                           .build();
     }
     

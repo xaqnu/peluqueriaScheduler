@@ -4,7 +4,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.unax.peluqueriascheduler.Authenticacion.AutenticationService;
-import com.unax.peluqueriascheduler.domain.Usuarios.Cliente;
 import com.unax.peluqueriascheduler.domain.Usuarios.UsuarioRequest;
 
 import jakarta.validation.Valid;

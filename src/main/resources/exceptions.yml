@@ -6,7 +6,9 @@ app:
       "MethodArgumentNotValidException":
         code: "SCH-400"
         status: 400
-
+      "HttpMessageNotReadableException":
+        code: "SCH-401"
+        status: 400
       # --- NO AUTENTICADO / LOGIN 401 ---
       # Módulo 1: Autenticación
       "AuthenticationFailedException":

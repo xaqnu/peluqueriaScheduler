@@ -7,6 +7,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import static com.unax.peluqueriascheduler.generated.Tables.USUARIOS;
 import org.jooq.Record;
+
+import com.unax.peluqueriascheduler.domain.Usuarios.Admin;
 import com.unax.peluqueriascheduler.domain.Usuarios.Cliente;
 import com.unax.peluqueriascheduler.domain.Usuarios.Peluquero;
 import com.unax.peluqueriascheduler.domain.Usuarios.Usuario;
@@ -31,6 +33,7 @@ public class UsuariosRepository {
     return switch (rol) {
         case CLIENTE-> new Cliente(id, nombre, email, telefono);
         case PELUQUERO -> new Peluquero(id, nombre, email, telefono);
+        case ADMIN -> new Admin(id, nombre, email, telefono);
         default -> throw new IllegalStateException("Rol desconocido: " + rol);
     };
 }   

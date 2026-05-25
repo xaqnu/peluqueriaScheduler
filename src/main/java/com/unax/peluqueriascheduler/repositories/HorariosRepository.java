@@ -3,7 +3,6 @@ package com.unax.peluqueriascheduler.repositories;
 import static com.unax.peluqueriascheduler.generated.Tables.HORARIOS_LABORALES;
 
 import java.time.LocalTime;
-import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 

@@ -1,7 +1,5 @@
 package com.unax.peluqueriascheduler.service;
 
-import static org.jooq.impl.DSL.type;
-
 import java.util.Map;
 
 import org.springframework.stereotype.Service;

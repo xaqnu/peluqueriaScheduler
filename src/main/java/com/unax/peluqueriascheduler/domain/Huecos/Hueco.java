@@ -1,11 +1,11 @@
 package com.unax.peluqueriascheduler.domain.Huecos;
 
-import java.time.LocalTime;
+import java.time.LocalDateTime;
 
 public record Hueco(
     Integer peluqueroId,
-    LocalTime desde,
-    LocalTime   hasta
+    LocalDateTime desde,
+    LocalDateTime  hasta
 ) {
     public Hueco {
         if (peluqueroId == null || peluqueroId <= 0) throw new IllegalArgumentException("peluqueroId debe ser positivo");

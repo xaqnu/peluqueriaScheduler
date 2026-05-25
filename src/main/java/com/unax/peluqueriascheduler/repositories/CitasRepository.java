@@ -15,7 +15,6 @@ import com.unax.peluqueriascheduler.service.exceptions.CitaFailedToCreateExcepti
 import com.unax.peluqueriascheduler.service.exceptions.CitaNotExistsException;
 
 import static com.unax.peluqueriascheduler.generated.Tables.CITAS;
-import static com.unax.peluqueriascheduler.generated.Tables.TIPOS_SERVICIO;
 import java.util.List;
 
 @Repository

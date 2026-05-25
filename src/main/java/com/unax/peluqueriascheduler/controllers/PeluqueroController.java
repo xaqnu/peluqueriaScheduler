@@ -5,7 +5,6 @@ import com.unax.peluqueriascheduler.dbfilters.CitasFilterRequest;
 import com.unax.peluqueriascheduler.domain.TimeInterval;
 import com.unax.peluqueriascheduler.domain.Citas.Cita;
 import com.unax.peluqueriascheduler.domain.Huecos.Hueco;
-import com.unax.peluqueriascheduler.domain.Usuarios.Cliente;
 import com.unax.peluqueriascheduler.domain.Usuarios.Peluquero;
 import com.unax.peluqueriascheduler.generated.enums.UserRole;
 import com.unax.peluqueriascheduler.service.CitasService;
@@ -95,8 +94,8 @@ public class PeluqueroController {
     
     @PutMapping("/changePassword")
     @RequireRol(UserRole.PELUQUERO)
-    public  ResponseEntity<Void> putChangePassword(@Schema(hidden = true) Cliente cliente, @RequestHeader("X-password") String password) {
-        autenticationService.changePassword(cliente.email(),password);
+    public  ResponseEntity<Void> putChangePassword(@Schema(hidden = true) Peluquero peluquero, @RequestHeader("X-password") String password) {
+        autenticationService.changePassword(peluquero.email(),password);
         return ResponseEntity.ok().build();
     }
     

@@ -35,6 +35,7 @@ public class UsuarioArgumentResolver implements HandlerMethodArgumentResolver {
 
     @Override
     @Nullable
+    @SuppressWarnings("null")
     public Object resolveArgument(@NonNull MethodParameter parameter, @Nullable ModelAndViewContainer mavContainer,
             @NonNull NativeWebRequest webRequest, @Nullable WebDataBinderFactory binderFactory) throws Exception {
         Integer userId = ((Integer ) webRequest.getAttribute(USER_ID, NativeWebRequest.SCOPE_REQUEST)).intValue();

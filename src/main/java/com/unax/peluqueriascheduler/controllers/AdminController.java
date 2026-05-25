@@ -3,6 +3,7 @@ package com.unax.peluqueriascheduler.controllers;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -15,22 +16,18 @@ import com.unax.peluqueriascheduler.domain.TimeInterval;
 import com.unax.peluqueriascheduler.domain.Citas.Cita;
 import com.unax.peluqueriascheduler.domain.Servicios.TipoServiciosRequest;
 import com.unax.peluqueriascheduler.domain.Usuarios.Admin;
-import com.unax.peluqueriascheduler.domain.Usuarios.Cliente;
-import com.unax.peluqueriascheduler.domain.Usuarios.Peluquero;
 import com.unax.peluqueriascheduler.domain.Usuarios.UsuarioRequest;
 import com.unax.peluqueriascheduler.generated.enums.UserRole;
 import com.unax.peluqueriascheduler.service.CitasService;
 import com.unax.peluqueriascheduler.service.HorariosService;
-import com.unax.peluqueriascheduler.service.HuecosService;
 import com.unax.peluqueriascheduler.service.TiposServicioService;
-import com.unax.peluqueriascheduler.domain.Usuarios.UsuarioRequest;
-
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Positive;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 
 
 @RestController
@@ -83,12 +80,19 @@ public class AdminController {
     }
     @GetMapping("/horarios/peluquero/{peluquero_id}")
     @RequireRol(UserRole.ADMIN)
-    public Map<Integer, TimeInterval> getHorarios(@Positive @Schema(hidden = true) Admin admin, @PathVariable @Positive int peluquero_id  ) {
+    public Map<Integer, TimeInterval> getHorarios(@Schema(hidden = true) Admin admin, @PathVariable @Positive int peluquero_id  ) {
         return horariosService.getHorariosPeluquero(admin, peluquero_id);
     }
     @PostMapping("/tiposervicio")
+    @RequireRol(UserRole.ADMIN)
     public  TipoServiciosRequest postMethodName(@RequestBody TipoServiciosRequest tipoServicio) {
         return tiposServicioService.setTipoServicio(tipoServicio);
+    }
+    @PutMapping("/changePassword")
+    @RequireRol(UserRole.ADMIN)
+    public  ResponseEntity<Void> putChangePassword(@Schema(hidden = true) Admin admin, @RequestHeader("X-password") String password) {
+        autenticationService.changePassword(admin.email(),password);
+        return ResponseEntity.ok().build();
     }
     
 

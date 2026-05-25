@@ -25,8 +25,6 @@ import com.unax.peluqueriascheduler.service.exceptions.CitaCanceladaNoPuedeConfi
 import com.unax.peluqueriascheduler.service.exceptions.HuecoNoDisponibleError;
 import com.unax.peluqueriascheduler.service.exceptions.UnauthorizedCitaAccessException;
 
-import jakarta.validation.constraints.Positive;
-
 
 
 
@@ -121,7 +119,10 @@ public class CitasService {
 
     @Transactional(readOnly = true)
     public List<Hueco> getHuecosDisponiblesByFilter(HuecoFilterRequest filterRequest) {
-        int duracionMinutos = tiposServicioRepository.getDuracion(filterRequest.tipoServicio());
+        Integer duracionMinutos = null;
+        if (filterRequest.tipoServicio()!=null){
+            duracionMinutos = tiposServicioRepository.getDuracion(filterRequest.tipoServicio());
+        }
         return huecosRepository.getHuecosByFilter(filterRequest.toFilter(duracionMinutos));
     }
 

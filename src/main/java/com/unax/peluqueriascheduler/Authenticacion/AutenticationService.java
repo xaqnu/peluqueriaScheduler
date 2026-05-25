@@ -15,7 +15,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseCookie;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
-import com.unax.peluqueriascheduler.domain.Usuarios.Cliente;
 import com.unax.peluqueriascheduler.domain.Usuarios.Usuario;
 import com.unax.peluqueriascheduler.domain.Usuarios.UsuarioRequest;
 import com.unax.peluqueriascheduler.generated.enums.UserRole;

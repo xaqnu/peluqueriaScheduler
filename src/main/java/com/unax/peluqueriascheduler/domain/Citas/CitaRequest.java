@@ -9,11 +9,11 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.Positive;
-
+import jakarta.validation.constraints.NotNull;
 public record CitaRequest(
-     String tipoServicio,
-     @FutureOrPresent LocalDateTime timestampInicio,
-     @Positive int peluqueroId
+     @NotNull String tipoServicio,
+     @NotNull @FutureOrPresent LocalDateTime timestampInicio,
+     @NotNull @Positive int peluqueroId
 
 ) {
 

@@ -1,8 +1,10 @@
 package com.unax.peluqueriascheduler.domain.Servicios;
 
+import jakarta.validation.constraints.Positive;
+
 public record TipoServiciosRequest(
     String nombre,
-    Integer duracionMinutos
+    @Positive Integer duracionMinutos
 ) {
     
 }

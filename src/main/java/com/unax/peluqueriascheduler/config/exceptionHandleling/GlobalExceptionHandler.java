@@ -1,6 +1,8 @@
 package com.unax.peluqueriascheduler.config.exceptionHandleling;
 
 
+import java.util.Optional;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -21,8 +23,8 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> handleValidation(MethodArgumentNotValidException ex, HttpServletRequest request) {
-        String field = ex.getBindingResult().getFieldError().getField();
-        String message = "El campo '" + field + "' tiene un error de validación";
+        Optional<String> field = Optional.ofNullable(ex.getBindingResult().getFieldError()).map(r ->r.getField());
+        String message = "El campo '" + field.orElseGet(()->"desconocido") + "' tiene un error de validación";
         ErrorResponse error = new ErrorResponse(ex, request.getRequestURI(), message, errorConfig);
         error.writeToLog();
         return ResponseEntity.status(error.getStatus()).body(error);

@@ -3,11 +3,8 @@ package com.unax.peluqueriascheduler.repositories;
 import org.jooq.DSLContext;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.validation.annotation.Validated;
-
 import com.unax.peluqueriascheduler.service.exceptions.NotSignedInException;
 
-import jakarta.validation.constraints.Email;
 import static com.unax.peluqueriascheduler.generated.Tables.CREDENCIALES;
 
 
