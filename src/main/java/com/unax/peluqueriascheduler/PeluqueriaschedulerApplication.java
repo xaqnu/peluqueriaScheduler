@@ -6,12 +6,18 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 
- 
+import jakarta.annotation.PostConstruct;
+
 import static com.unax.peluqueriascheduler.generated.Tables.VISTA_HUECOS;
+
+import java.util.TimeZone;
 
 @SpringBootApplication
 public class PeluqueriaschedulerApplication {
-
+    @PostConstruct
+    public void init() {
+        TimeZone.setDefault(TimeZone.getTimeZone("Europe/Madrid"));
+    }
 	public static void main(String[] args) {
 		SpringApplication.run(PeluqueriaschedulerApplication.class, args);
 	}

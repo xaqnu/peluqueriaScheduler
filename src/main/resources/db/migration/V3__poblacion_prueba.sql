@@ -39,30 +39,34 @@ INSERT INTO tipos_servicio (nombre, duracion_minutos) VALUES
 ('Tinte', 90),
 ('Barba', 20);
 
--- citas maria manana (corte 10:00-10:30, tinte 12:00-13:30)
+-- Citas de María para la semana actual (Martes y Jueves)
 INSERT INTO citas (cliente_id, peluquero_id, tipo_servicio, timestamp_inicio, estado) VALUES
-(3, 1, 'Corte', '2026-05-12 10:00:00', 'CONFIRMADA'),
-(3, 1, 'Tinte', '2026-05-12 12:00:00', 'CANCELADA'),
-(3, 1, 'Barba', '2026-05-14 09:30:00', 'CONFIRMADA'),
-(3, 1, 'Corte', '2026-05-14 15:00:00', 'PENDIENTE');
-INSERT INTO citas (cliente_id, peluquero_id, tipo_servicio, timestamp_inicio, estado) VALUES
-(3, 2, 'Tinte', '2026-05-12 10:00:00', 'CONFIRMADA'),
-(3, 2, 'Corte', '2026-05-13 14:00:00', 'CONFIRMADA'),
-(3, 2, 'Barba', '2026-05-15 11:00:00', 'PENDIENTE');
--- caso 1: cita justo al inicio de jornada (no debe haber hueco de inicio)
-INSERT INTO citas (cliente_id, peluquero_id, tipo_servicio, timestamp_inicio, estado) VALUES
-(3, 1, 'Corte', '2026-05-18 09:00:00', 'CONFIRMADA');
+(3, 1, 'Corte', DATE_TRUNC('week', CURRENT_DATE) + INTERVAL '1 day 10:00:00', 'CONFIRMADA'),
+(3, 1, 'Tinte', DATE_TRUNC('week', CURRENT_DATE) + INTERVAL '1 day 12:00:00', 'CANCELADA'),
+(3, 1, 'Barba', DATE_TRUNC('week', CURRENT_DATE) + INTERVAL '3 days 09:30:00', 'CONFIRMADA'),
+(3, 1, 'Corte', DATE_TRUNC('week', CURRENT_DATE) + INTERVAL '3 days 15:00:00', 'PENDIENTE');
 
--- caso 2: cita justo al final de jornada (no debe haber hueco de fin)
+-- Citas de Carlos para esta semana (Martes, Miércoles y Viernes)
 INSERT INTO citas (cliente_id, peluquero_id, tipo_servicio, timestamp_inicio, estado) VALUES
-(3, 1, 'Corte', '2026-05-19 17:30:00', 'CONFIRMADA');
+(3, 2, 'Tinte', DATE_TRUNC('week', CURRENT_DATE) + INTERVAL '1 day 10:00:00', 'CONFIRMADA'),
+(3, 2, 'Corte', DATE_TRUNC('week', CURRENT_DATE) + INTERVAL '2 days 14:00:00', 'CONFIRMADA'),
+(3, 2, 'Barba', DATE_TRUNC('week', CURRENT_DATE) + INTERVAL '4 days 11:00:00', 'PENDIENTE');
 
--- caso 3: citas consecutivas sin hueco entre ellas
-INSERT INTO citas (cliente_id, peluquero_id, tipo_servicio, timestamp_inicio, estado) VALUES
-(3, 1, 'Corte', '2026-05-20 10:00:00', 'CONFIRMADA'),
-(3, 1, 'Corte', '2026-05-20 10:30:00', 'CONFIRMADA');
+-- CASOS LÍMITE (Para la semana que viene: lunes, martes, miércoles y jueves)
 
--- caso 4: peluquero 2 sin citas (carlos) - ya cubierto por dias_libres
--- caso 5: cita unica en el dia para verificar dos limites de jornada
+-- Caso 1: Cita justo al inicio de la jornada (Lunes de la semana que viene a las 09:00)
 INSERT INTO citas (cliente_id, peluquero_id, tipo_servicio, timestamp_inicio, estado) VALUES
-(3, 1, 'Tinte', '2026-05-21 11:00:00', 'CONFIRMADA');
+(3, 1, 'Corte', DATE_TRUNC('week', CURRENT_DATE) + INTERVAL '7 days 09:00:00', 'CONFIRMADA');
+
+-- Caso 2: Cita justo al final de la jornada (Martes de la semana que viene a las 17:30)
+INSERT INTO citas (cliente_id, peluquero_id, tipo_servicio, timestamp_inicio, estado) VALUES
+(3, 1, 'Corte', DATE_TRUNC('week', CURRENT_DATE) + INTERVAL '8 days 17:30:00', 'CONFIRMADA');
+
+-- Caso 3: Citas consecutivas sin hueco entre ellas (Miércoles de la semana que viene)
+INSERT INTO citas (cliente_id, peluquero_id, tipo_servicio, timestamp_inicio, estado) VALUES
+(3, 1, 'Corte', DATE_TRUNC('week', CURRENT_DATE) + INTERVAL '9 days 10:00:00', 'CONFIRMADA'),
+(3, 1, 'Corte', DATE_TRUNC('week', CURRENT_DATE) + INTERVAL '9 days 10:30:00', 'CONFIRMADA');
+
+-- Caso 5: Cita única en el día para verificar límites (Jueves de la semana que viene)
+INSERT INTO citas (cliente_id, peluquero_id, tipo_servicio, timestamp_inicio, estado) VALUES
+(3, 1, 'Tinte', DATE_TRUNC('week', CURRENT_DATE) + INTERVAL '10 days 11:00:00', 'CONFIRMADA');

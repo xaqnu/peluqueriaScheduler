@@ -27,6 +27,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 
 
@@ -60,7 +61,7 @@ public class PeluqueroController {
 
     @PostMapping("/citas/miscitas/Buscarcitas")
     @RequireRol(UserRole.PELUQUERO)
-    List<Cita> postBuscarCitasPorFiltro(@Schema(hidden = true) Peluquero peluquero, @Valid CitasFilterRequest citasFilterRequest ){
+    List<Cita> postBuscarCitasPorFiltro(@Schema(hidden = true) Peluquero peluquero, @Valid @RequestBody CitasFilterRequest citasFilterRequest ){
         return citasService.getCitasByFilter( peluquero,citasFilterRequest);
     }
 
@@ -88,7 +89,19 @@ public class PeluqueroController {
 
     @PostMapping("/horarios/mishorarios")
     @RequireRol(UserRole.PELUQUERO)
-    public Map<Integer, TimeInterval> postMisHorarios(@Schema(hidden = true) Peluquero peluquero, Map< Integer, TimeInterval> horario) {
+
+    public
+
+    @Schema(
+    description = "Horario por día de la semana (1=lunes, 7=domingo)",
+    example = "{\"1\": {\"start\": \"09:00:00\", \"end\": \"17:00:00\"}, \"3\": {\"start\": \"10:00:00\", \"end\": \"18:00:00\"}}"
+    )
+     Map<Integer, TimeInterval> postMisHorarios
+    (
+    @Schema(hidden = true) Peluquero peluquero, @Schema(
+    description = "Horario por día de la semana (1=lunes, 7=domingo)",
+    example = "{\"1\": {\"start\": \"09:00:00\", \"end\": \"17:00:00\"}, \"3\": {\"start\": \"10:00:00\", \"end\": \"18:00:00\"}}"
+)@RequestBody Map< Integer, TimeInterval> horario) {
         return horariosService.setHorariosPeluquero(peluquero,horario);
     }
     
