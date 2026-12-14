@@ -143,7 +143,7 @@ class DomainTests {
 			1
 		);
 		assertThat(citaRequest.tipoServicio()).isEqualTo("Corte de pelo");
-		assertThat(citaRequest.timestampInicio()).isEqualTo(fecha);
+		assertThat(citaRequest.timestampInicio()).isEqualTo(fecha.truncatedTo(java.time.temporal.ChronoUnit.MINUTES));
 	}
 
 	@Test
