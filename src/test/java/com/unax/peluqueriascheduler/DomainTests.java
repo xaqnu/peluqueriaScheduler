@@ -138,11 +138,11 @@ class DomainTests {
 	void citaRequestCanBeCreated() {
 		CitaRequest citaRequest = new CitaRequest(
 			"Corte de pelo",
-		    LocalDateTime.of(2026,7, 3, 0, 0, 0, 0),
+		    LocalDateTime.now().plusHours(1),
 			1
 		);
 		assertThat(citaRequest.tipoServicio()).isEqualTo("Corte de pelo");
-		assertThat(citaRequest.timestampInicio()).isEqualTo(LocalDateTime.of(2026, 7, 3, 0, 0, 0, 0));
+		assertThat(citaRequest.timestampInicio()).isEqualTo(LocalDateTime.now().plusHours(1));
 	}
 
 	@Test
